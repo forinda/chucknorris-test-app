@@ -1,0 +1,9 @@
+<div class="joke-container">
+  <h2>{{ joke()?.created_at | date: 'medium' }}</h2>
+  <div class="joke-image">
+    <img [ngSrc]="joke()!.icon_url" alt="Joke Image" height="100" width="100">
+  </div>
+  <p>
+    {{ joke()?.value }}
+  </p>
+</div>

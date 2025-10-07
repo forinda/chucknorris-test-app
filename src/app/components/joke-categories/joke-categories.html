@@ -1,0 +1,16 @@
+<header>
+  <div class="logo">
+    <img [ngSrc]="logoUrl()" alt="Logo" height="100" width="100"/>
+  </div>
+  <div class="select-category">
+    <label for="">Select joke Category</label>
+    <select (change)="handleCategoryChange($event)" id=""
+            name="select-category"
+    >
+      <option value="">Select Category</option>
+      @for (category of categories(); track category) {
+        <option value="{{ category }}">{{ category }}</option>
+      }
+    </select>
+  </div>
+</header>

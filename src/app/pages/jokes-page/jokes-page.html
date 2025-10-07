@@ -1,0 +1,81 @@
+<main>
+  <app-joke-categories 
+    [categories]="categories()"
+    [selectedCategory]="selectedCategory()"
+    (emitCategoryChange)="onCategorySelected( $event)"
+  ></app-joke-categories>
+  
+  <section class="actions">
+    <div class="search-section">
+      <label for="search">Search for jokes:</label>
+      <div class="search-input-group">
+        <input 
+          id="search"
+          type="text" 
+          [(ngModel)]="searchText" 
+          placeholder="Enter search term..."
+          (keyup.enter)="onSearchJokes()"
+        />
+        <button 
+          type="button" 
+          (click)="onSearchJokes()"
+          [disabled]="!searchText().trim() || isLoading()"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+    
+    <div class="random-section">
+      <button 
+        type="button" 
+        (click)="onGetRandomJoke()"
+        [disabled]="isLoading()"
+        class="random-btn"
+      >
+        @if (selectedCategory()) {
+          Get Another {{ selectedCategory() | titlecase }} Joke
+        } @else {
+          Get Random Joke
+        }
+      </button>
+      
+      @if (selectedCategory()) {
+        <button 
+          type="button" 
+          (click)="onClearCategory()"
+          [disabled]="isLoading()"
+          class="clear-btn"
+        >
+          Clear Category
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (isLoading()) {
+    <div class="loading">Loading...</div>
+  }
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  @if (searchResults().length > 0) {
+    <section class="search-results">
+      <h3>Search Results ({{ searchResults().length }} found)</h3>
+      <div class="results-list">
+        @for (result of searchResults(); track result.id) {
+          <div class="result-item" (click)="onSelectSearchResult(result)">
+            <p>{{ result.value }}</p>
+            <small>Categories: {{ result.categories.join(', ') || 'None' }}</small>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (joke()) {
+    <app-app-display-joke [joke]="joke()" [selectedCategory]="selectedCategory()"></app-app-display-joke>
+  }
+</main>
