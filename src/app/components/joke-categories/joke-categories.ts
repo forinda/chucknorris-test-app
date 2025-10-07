@@ -14,7 +14,7 @@ export class JokeCategories {
   public categories = input<string[]>(['movies','animal'])
   public selectedCategory = input<string | null>(null)
   emitCategoryChange = output<string>()
-  
+
   constructor() {
     // Reset the select element when selectedCategory changes from parent
     effect(() => {

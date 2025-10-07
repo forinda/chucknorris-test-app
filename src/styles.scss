@@ -34,13 +34,13 @@ body {
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s;
-  
+
   &:hover:not(:disabled) {
     background: linear-gradient(135deg, var(--dark-orange) 0%, var(--darker-orange) 100%);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
   }
-  
+
   &:disabled {
     background-color: #ccc;
     cursor: not-allowed;
@@ -56,13 +56,13 @@ body {
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s;
-  
+
   &:hover:not(:disabled) {
     background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(255, 140, 66, 0.3);
   }
-  
+
   &:disabled {
     background-color: #ccc;
     border-color: #ccc;

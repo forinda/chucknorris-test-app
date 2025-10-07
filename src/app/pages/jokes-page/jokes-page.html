@@ -1,23 +1,23 @@
 <main>
-  <app-joke-categories 
+  <app-joke-categories
     [categories]="categories()"
     [selectedCategory]="selectedCategory()"
     (emitCategoryChange)="onCategorySelected( $event)"
   ></app-joke-categories>
-  
+
   <section class="actions">
     <div class="search-section">
       <label for="search">Search for jokes:</label>
       <div class="search-input-group">
-        <input 
+        <input
           id="search"
-          type="text" 
-          [(ngModel)]="searchText" 
+          type="text"
+          [(ngModel)]="searchText"
           placeholder="Enter search term..."
           (keyup.enter)="onSearchJokes()"
         />
-        <button 
-          type="button" 
+        <button
+          type="button"
           (click)="onSearchJokes()"
           [disabled]="!searchText().trim() || isLoading()"
         >
@@ -25,10 +25,10 @@
         </button>
       </div>
     </div>
-    
+
     <div class="random-section">
-      <button 
-        type="button" 
+      <button
+        type="button"
         (click)="onGetRandomJoke()"
         [disabled]="isLoading()"
         class="random-btn"
@@ -39,10 +39,10 @@
           Get Random Joke
         }
       </button>
-      
+
       @if (selectedCategory()) {
-        <button 
-          type="button" 
+        <button
+          type="button"
           (click)="onClearCategory()"
           [disabled]="isLoading()"
           class="clear-btn"

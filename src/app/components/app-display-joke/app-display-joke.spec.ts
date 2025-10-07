@@ -35,7 +35,7 @@ describe('AppDisplayJoke', () => {
 
     fixture = TestBed.createComponent(AppDisplayJoke);
     component = fixture.componentInstance;
-    
+
     hostFixture = TestBed.createComponent(TestHostComponent);
     hostComponent = hostFixture.componentInstance;
     hostFixture.detectChanges();

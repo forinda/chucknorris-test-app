@@ -40,7 +40,7 @@ export class JokesPage implements OnInit {
       this.searchResults.set([])
       return
     }
-    
+
     this.selectedCategory.set(category)
     this.getJoke()
   }
@@ -49,9 +49,9 @@ export class JokesPage implements OnInit {
     this.isLoading.set(true)
     this.error.set(null)
     this.searchResults.set([])
-    
+
     const category = this.selectedCategory()
-    
+
     if (category) {
       // If a category is selected, get a random joke from that category
       this.jokesService.getRandomJokeByCategory(category).subscribe({
@@ -82,11 +82,11 @@ export class JokesPage implements OnInit {
   onSearchJokes() {
     const query = this.searchText().trim()
     if (!query) return
-    
+
     this.isLoading.set(true)
     this.error.set(null)
     this.joke.set(undefined)
-    
+
     this.jokesService.searchJoke(query).subscribe({
       next: response => {
         this.searchResults.set(response.result)

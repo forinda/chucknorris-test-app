@@ -52,10 +52,10 @@ describe('JokesPage', () => {
     fixture = TestBed.createComponent(JokesPage);
     component = fixture.componentInstance;
     jokesService = TestBed.inject(JokesService) as jasmine.SpyObj<JokesService>;
-    
+
     // Mock the service methods
     jokesService.getJokeCategories.and.returnValue(of(['animal', 'career', 'celebrity']));
-    
+
     fixture.detectChanges();
   });
 
@@ -70,9 +70,9 @@ describe('JokesPage', () => {
 
   it('should get joke by category when category is selected', () => {
     jokesService.getRandomJokeByCategory.and.returnValue(of(mockJoke));
-    
+
     component.onCategorySelected('animal');
-    
+
     expect(jokesService.getRandomJokeByCategory).toHaveBeenCalledWith('animal');
     expect(component.joke()).toEqual(mockJoke);
     expect(component.selectedCategory()).toBe('animal');
@@ -80,7 +80,7 @@ describe('JokesPage', () => {
 
   it('should clear joke when empty category is selected', () => {
     component.onCategorySelected('');
-    
+
     expect(component.selectedCategory()).toBe(null);
     expect(component.joke()).toBe(undefined);
     expect(component.searchResults()).toEqual([]);
@@ -88,9 +88,9 @@ describe('JokesPage', () => {
 
   it('should get random joke', () => {
     jokesService.getRandomJoke.and.returnValue(of(mockJoke));
-    
+
     component.onGetRandomJoke();
-    
+
     expect(jokesService.getRandomJoke).toHaveBeenCalled();
     expect(component.joke()).toEqual(mockJoke);
     expect(component.selectedCategory()).toBe(null);
@@ -100,9 +100,9 @@ describe('JokesPage', () => {
   it('should search jokes', () => {
     jokesService.searchJoke.and.returnValue(of(mockSearchResponse));
     component.searchText.set('test');
-    
+
     component.onSearchJokes();
-    
+
     expect(jokesService.searchJoke).toHaveBeenCalledWith('test');
     expect(component.searchResults()).toEqual(mockSearchResponse.result);
     expect(component.joke()).toBe(undefined);
@@ -110,27 +110,27 @@ describe('JokesPage', () => {
 
   it('should not search with empty query', () => {
     component.searchText.set('   ');
-    
+
     component.onSearchJokes();
-    
+
     expect(jokesService.searchJoke).not.toHaveBeenCalled();
   });
 
   it('should clear category and get random joke', () => {
     // First set a category
     component.selectedCategory.set('animal')
-    
+
     jokesService.getRandomJoke.and.returnValue(of(mockJoke));
-    
+
     component.onClearCategory();
-    
+
     expect(component.selectedCategory()).toBe(null);
     expect(jokesService.getRandomJoke).toHaveBeenCalled();
   });
 
   it('should automatically load a joke on init', () => {
     jokesService.getRandomJoke.and.returnValue(of(mockJoke));
-    
+
     // The ngOnInit already ran in beforeEach, but let's verify the behavior
     expect(jokesService.getJokeCategories).toHaveBeenCalled();
     expect(component.categories()).toEqual(['animal', 'career', 'celebrity']);
@@ -138,7 +138,7 @@ describe('JokesPage', () => {
 
   it('should select search result', () => {
     component.onSelectSearchResult(mockJoke);
-    
+
     expect(component.joke()).toEqual(mockJoke);
     expect(component.searchResults()).toEqual([]);
   });

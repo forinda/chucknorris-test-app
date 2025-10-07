@@ -30,7 +30,7 @@ describe('JokeCategories', () => {
 
     fixture = TestBed.createComponent(JokeCategories);
     component = fixture.componentInstance;
-    
+
     hostFixture = TestBed.createComponent(TestHostComponent);
     hostComponent = hostFixture.componentInstance;
     hostFixture.detectChanges();
@@ -43,7 +43,7 @@ describe('JokeCategories', () => {
   it('should display categories in select dropdown', () => {
     const compiled = hostFixture.nativeElement as HTMLElement;
     const options = compiled.querySelectorAll('option');
-    
+
     expect(options.length).toBe(4); // 3 categories + 1 default option
     expect(options[1].textContent?.trim()).toBe('animal');
     expect(options[2].textContent?.trim()).toBe('career');
@@ -53,17 +53,17 @@ describe('JokeCategories', () => {
   it('should emit category change when selection changes', () => {
     const compiled = hostFixture.nativeElement as HTMLElement;
     const select = compiled.querySelector('select') as HTMLSelectElement;
-    
+
     select.value = 'animal';
     select.dispatchEvent(new Event('change'));
-    
+
     expect(hostComponent.selectedCategory).toBe('animal');
   });
 
   it('should display logo', () => {
     const compiled = hostFixture.nativeElement as HTMLElement;
     const img = compiled.querySelector('img');
-    
+
     expect(img).toBeTruthy();
     expect(img?.getAttribute('alt')).toBe('Logo');
   });
